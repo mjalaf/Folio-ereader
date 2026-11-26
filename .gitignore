@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+secrets/
+weighty-triode-264615-27a684a3b6ec.json
+weighty-triode-*.json
+*-service-account*.json
+.DS_Store
+Thumbs.db
+

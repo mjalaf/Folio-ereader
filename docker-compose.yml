@@ -1,0 +1,37 @@
+services:
+  drive-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: folio-drive-api
+    environment:
+      - PORT=3001
+      - GOOGLE_SERVICE_ACCOUNT_PATH=/app/secrets/google-sa.json
+    volumes:
+      - ./secrets:/app/secrets:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/api/drive/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  folio:
+    build: .
+    container_name: folio
+    depends_on:
+      - drive-api
+    ports:
+      - "${FOLIO_PORT:-8085}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
