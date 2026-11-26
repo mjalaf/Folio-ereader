@@ -220,3 +220,10 @@ folio-ereader/
 
 - **Local-First by Default**: Offline books, highlights, notes, folders, and reading sessions live in your browser's IndexedDB.
 - **Secret Isolation**: Service account credentials are only mounted read-only from `./secrets` into `folio-drive-api` at runtime and ignored by Git and Docker builds.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
